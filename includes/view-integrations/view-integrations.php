@@ -2,7 +2,7 @@
 // View Integrations Page
 function apigenie_plugin_view_integrations_page() {
     global $wpdb;
-    $table_name = $wpdb->prefix . 'custom_integrations';
+    $table_name = $wpdb->prefix . 'api_genie_integrations';
 
     if (isset($_POST['save_descriptions'])) {
         // Handle saving descriptions

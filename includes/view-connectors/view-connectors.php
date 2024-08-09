@@ -2,15 +2,15 @@
 // View Connectors Page
 function apigenie_plugin_view_connectors_page() {
     global $wpdb;
-    $table_name = $wpdb->prefix . 'custom_connectors';
+    $table_name = $wpdb->prefix . 'api_genie_connectors';
 
     if (isset($_GET['action']) && $_GET['action'] == 'delete' && isset($_GET['id'])) {
         $id = sanitize_text_field($_GET['id']);
         $wpdb->delete($table_name, array('id' => $id));
 
         // Also delete related integrations
-        $wpdb->delete($wpdb->prefix . 'custom_integrations', array('connector1_id' => $id));
-        $wpdb->delete($wpdb->prefix . 'custom_integrations', array('connector2_id' => $id));
+        $wpdb->delete($wpdb->prefix . 'api_genie_integrations', array('connector1_id' => $id));
+        $wpdb->delete($wpdb->prefix . 'api_genie_integrations', array('connector2_id' => $id));
         echo '<div class="updated"><p>Connector deleted successfully!</p></div>';
     }
 

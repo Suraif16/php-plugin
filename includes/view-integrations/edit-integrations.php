@@ -2,7 +2,7 @@
 // Handle updating integration descriptions via Ajax
 function apigenie_plugin_update_integration_description() {
     global $wpdb;
-    $table_name = $wpdb->prefix . 'custom_integrations';
+    $table_name = $wpdb->prefix . 'api_genie_integrations';
 
     $id = intval($_POST['id']);
     $description = sanitize_textarea_field($_POST['description']);

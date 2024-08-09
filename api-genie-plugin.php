@@ -92,7 +92,8 @@ function apigenie_plugin_create_tables() {
         id VARCHAR(11) NOT NULL UNIQUE,
         connector1_id VARCHAR(11) NOT NULL,
         connector2_id VARCHAR(11) NOT NULL,
-        description text,
+        description text NOT NULL,
+        is_published BOOLEAN DEFAULT FALSE,
         PRIMARY KEY (id),
         FOREIGN KEY (connector1_id) REFERENCES $table_api_genie_connectors(id) ON DELETE CASCADE,
         FOREIGN KEY (connector2_id) REFERENCES $table_api_genie_connectors(id) ON DELETE CASCADE

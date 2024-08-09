@@ -3,19 +3,9 @@
 function apigenie_plugin_view_integrations_page() {
     global $wpdb;
     $table_name = $wpdb->prefix . 'api_genie_integrations';
-
-    if (isset($_POST['save_descriptions'])) {
-        // Handle saving descriptions
-        $descriptions = $_POST['descriptions'];
-        foreach ($descriptions as $id => $description) {
-            $description = sanitize_textarea_field($description);
-            $wpdb->update($table_name, array('description' => $description), array('id' => $id));
-        }
-        echo '<div class="updated"><p>Descriptions updated successfully!</p></div>';
-    }
-
     $integrations = $wpdb->get_results("SELECT * FROM $table_name");
     ?>
+    
     <div class="wrap">
         <h1>View Integrations</h1>
         <form method="post">
@@ -41,7 +31,6 @@ function apigenie_plugin_view_integrations_page() {
                     <?php endforeach; ?>
                 </tbody>
             </table>
-            <input type="submit" name="save_descriptions" value="Save Descriptions" class="button-primary" />
         </form>
     </div>
     <?php

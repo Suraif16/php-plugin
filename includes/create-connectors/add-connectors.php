@@ -111,8 +111,9 @@ function apigenie_plugin_create_integrations($new_connector_id, $new_connector_n
         'connector1_id' => $new_connector_id,
         'connector2_id' => $new_connector_id,
         'description' => $self_integration_description,
-    ), array('%s', '%s', '%s', '%s'));
-
+        'is_published' => false,
+    ), array('%s', '%s', '%s', '%s', '%d' ));
+    
     // Retrieve all other connectors
     $connectors = $wpdb->get_results("SELECT id, name, description FROM {$wpdb->prefix}api_genie_connectors WHERE id != '$new_connector_id'");
 
@@ -125,7 +126,8 @@ function apigenie_plugin_create_integrations($new_connector_id, $new_connector_n
             'connector1_id' => $new_connector_id,
             'connector2_id' => $connector->id,
             'description' => $integration_description,
-        ), array('%s', '%s', '%s', '%s'));
+            'is_published' => false,
+        ), array('%s', '%s', '%s', '%s', '%d' ));
     }
 }
 

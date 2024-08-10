@@ -59,7 +59,7 @@ function apigenie_plugin_create_connector_page() {
     // Display form
     ?>
     <div class="wrap">
-        <h1>Add Connector</h1>
+        <h1>Create New Connector</h1>
         <form method="post" enctype="multipart/form-data">
             <?php wp_nonce_field('apigenie_plugin_add_connector', 'apigenie_plugin_nonce'); ?>
             <table class="form-table">
@@ -99,12 +99,9 @@ function apigenie_plugin_generate_connector_unique_id() {
 function apigenie_plugin_create_integrations($new_connector_id, $new_connector_name, $new_connector_description) {
     global $wpdb;
     $table_name = $wpdb->prefix . 'api_genie_integrations';
-    
-    // Retrieve the new connector's description
-    // $new_connector_description = $wpdb->get_var($wpdb->prepare("SELECT description FROM {$wpdb->prefix}api_genie_connectors WHERE id = %s", $new_connector_id));
-    
+
     // Handle self-integration (new connector with itself)
-    $self_integration_description = call_gemini_api_for_self_integration($new_connector_name, $new_connector_description, $new_connector_name, $new_connector_description);
+    $self_integration_description = call_gemini_api_for_self_integration($new_connector_name, $new_connector_description);
     $integration_id = apigenie_plugin_generate_integration_unique_id();
     $wpdb->insert($table_name, array(
         'id' => $integration_id,
@@ -120,7 +117,7 @@ function apigenie_plugin_create_integrations($new_connector_id, $new_connector_n
     // Handle integrations with other connectors
     foreach ($connectors as $connector) {
         $integration_id = apigenie_plugin_generate_integration_unique_id();
-        $integration_description = call_gemini_api($new_connector_name, $new_connector_description, $connector->name, $connector->description);
+        $integration_description = call_gemini_api_for_integration($new_connector_name, $new_connector_description, $connector->name, $connector->description);
         $wpdb->insert($table_name, array(
             'id' => $integration_id,
             'connector1_id' => $new_connector_id,
@@ -131,7 +128,7 @@ function apigenie_plugin_create_integrations($new_connector_id, $new_connector_n
     }
 }
 
-//// Generate a unique ID for the Integrator
+// Generate a unique ID for the Integrator
 function apigenie_plugin_generate_integration_unique_id() {
     global $wpdb;
     $table_name = $wpdb->prefix . 'api_genie_integrations';

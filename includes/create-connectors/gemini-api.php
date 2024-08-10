@@ -1,73 +1,122 @@
 <?php
-// Ensure this file is included in WordPress
-if (!defined('ABSPATH')) {
-    exit;
-}
 
-// Function to call Gemini API for self-integration
-function call_gemini_api_for_self_integration($connector_name, $connector_description) {
-    // Create the prompt for the self-integration
-    $prompt = "Generate an integration description for a connector named '$connector_name'. The connector's description is as follows: '$connector_description'. 
-    Describe how this connector could integrate with itself.";
+function call_gemini_api_for_integration($new_connector_name, $new_connector_description, $other_connector_name, $other_connector_description) {
+    $apiKey = "AIzaSyBu5xKQPhQD0-RqYyeAK4tgJMeYn74LecM";
+    $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key={$apiKey}";
 
-    // Call Gemini API
-    $response = send_gemini_request($prompt);
+    $postData = json_encode([
+        "contents" => [
+            [
+                "parts" => [
+                    // ["text" => "Create an integration description between '{$new_connector_name}' (description: '{$new_connector_description}') and '{$other_connector_name}' (description: '{$other_connector_description}')."]
+                    ["text" => "Create a paragraph about cat "]
+                ]
+            ]
+        ],
+        "generationConfig" => [
+            "temperature" => 0.9, //Controls the randomness of the output. Lower Value makes the output more focused and deterministic, Higher values means more creative and take more risks which might result in unexpected or varied responses.
+            "topK" => 1, //When 1 (Lowest value) AI chooses the highest probability word for each step resulting in more predictable straightforward output. If set to 50, AI will choose the highest probability word for each step
+            "topP" => 1, //Value close to 1 allow for more creative outputs
+            "maxOutputTokens" => 2000,
+            "stopSequences" => []
+        ],
+        "safetySettings" => [
+            [
+                "category" => "HARM_CATEGORY_HARASSMENT",
+                "threshold" => "BLOCK_ONLY_HIGH"
+            ],
+            [
+                "category" => "HARM_CATEGORY_HATE_SPEECH",
+                "threshold" => "BLOCK_ONLY_HIGH"
+            ],
+            [
+                "category" => "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                "threshold" => "BLOCK_ONLY_HIGH"
+            ],
+            [
+                "category" => "HARM_CATEGORY_DANGEROUS_CONTENT",
+                "threshold" => "BLOCK_ONLY_HIGH"
+            ]
+        ]
+    ]);
 
-    // Extract the description from the response
-    $description = extract_description_from_gemini_response($response);
+    $ch = curl_init($url);
+    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $postData);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, [
+        'Content-Type: application/json',
+        'Content-Length: ' . strlen($postData)
+    ]);
 
-    return $description;
-}
+    $response = curl_exec($ch);
+    curl_close($ch);
 
-// Function to call Gemini API for integration between two different connectors
-function call_gemini_api($new_connector_name, $new_connector_description, $existing_connector_name, $existing_connector_description) {
-    
-    // Create the prompt for integration between two different connectors
-    $prompt = "Generate an integration description between two connectors. The first connector is named '$new_connector_name' and its description is: '$new_connector_description'. 
-    The second connector is named '$existing_connector_name' and its description is: '$existing_connector_description'. 
-    Describe how these two connectors could work together in an integrated way.";
+    $responseData = json_decode($response, true);
 
-    // Call Gemini API
-    $response = send_gemini_request($prompt);
-
-    // Extract the description from the response
-    $description = extract_description_from_gemini_response($response);
-
-    return $description;
-}
-
-// Function to send the request to the Gemini API
-function send_gemini_request($prompt) {
-    $api_url = 'https://gemini.api.url/endpoint'; // Replace with the actual Gemini API URL
-    $api_key = 'AIzaSyAxFJ_ZT0ttbnDdbuIbsXeEs6ZyJDym9jI'; // Replace with your actual Gemini API key
-
-    $body = json_encode(array('prompt' => $prompt));
-
-    $response = wp_remote_post($api_url, array(
-        'method'    => 'POST',
-        'headers'   => array(
-            'Content-Type' => 'application/json',
-            'Authorization' => 'Bearer ' . $api_key
-        ),
-        'body'      => $body,
-        'timeout'   => 30
-    ));
-
-    if (is_wp_error($response)) {
-        return ''; // Handle errors as needed
+    if (isset($responseData['candidates'][0]['content']['parts'][0]['text'])) {
+        return $responseData['candidates'][0]['content']['parts'][0]['text'];
+    } else {
+        return "No generated text found.";
     }
-
-    return wp_remote_retrieve_body($response);
 }
+function call_gemini_api_for_self_integration($new_connector_name, $new_connector_description) {
+    $apiKey = "AIzaSyBu5xKQPhQD0-RqYyeAK4tgJMeYn74LecM";
+    $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key={$apiKey}";
 
-// Function to extract the description from the Gemini API response
-function extract_description_from_gemini_response($response) {
-    // Assuming the response is JSON and the description is in a specific field
-    $data = json_decode($response, true);
-    if (isset($data['description'])) {
-        return sanitize_text_field($data['description']);
+    $postData = json_encode([
+        "contents" => [
+            [
+                "parts" => [
+                    ["text" => "Create a description for Dog."]
+                ]
+            ]
+        ],
+        "generationConfig" => [
+            "temperature" => 0.9,
+            "topK" => 1,
+            "topP" => 1,
+            "maxOutputTokens" => 2000,
+            "stopSequences" => []
+        ],
+        "safetySettings" => [
+            [
+                "category" => "HARM_CATEGORY_HARASSMENT",
+                "threshold" => "BLOCK_ONLY_HIGH"
+            ],
+            [
+                "category" => "HARM_CATEGORY_HATE_SPEECH",
+                "threshold" => "BLOCK_ONLY_HIGH"
+            ],
+            [
+                "category" => "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                "threshold" => "BLOCK_ONLY_HIGH"
+            ],
+            [
+                "category" => "HARM_CATEGORY_DANGEROUS_CONTENT",
+                "threshold" => "BLOCK_ONLY_HIGH"
+            ]
+        ]
+    ]);
+
+    $ch = curl_init($url);
+    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $postData);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, [
+        'Content-Type: application/json',
+        'Content-Length: ' . strlen($postData)
+    ]);
+
+    $response = curl_exec($ch);
+    curl_close($ch);
+
+    $responseData = json_decode($response, true);
+
+    if (isset($responseData['candidates'][0]['content']['parts'][0]['text'])) {
+        return $responseData['candidates'][0]['content']['parts'][0]['text'];
+    } else {
+        return "No generated text found.";
     }
-
-    return ''; // Default to empty string if something goes wrong
 }
 ?>

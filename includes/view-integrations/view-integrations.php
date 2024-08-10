@@ -31,6 +31,7 @@ function apigenie_plugin_view_integrations_page() {
                     <?php endforeach; ?>
                 </tbody>
             </table>
+
         </form>
     </div>
     <?php

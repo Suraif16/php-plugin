@@ -104,3 +104,8 @@ function apigenie_plugin_create_tables() {
     dbDelta($sql2);
 }
 register_activation_hook(__FILE__, 'apigenie_plugin_create_tables');
+
+function apigenie_plugin_admin_styles() {
+    wp_enqueue_style('apigenie_admin_css', plugin_dir_url(__FILE__) . 'css/admin-style.css');
+}
+add_action('admin_enqueue_scripts', 'apigenie_plugin_admin_styles');

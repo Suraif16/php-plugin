@@ -28,4 +28,3 @@ function apigenie_plugin_update_connector() {
     wp_send_json_success(array('message' => 'Connector updated successfully!', 'new_image_url' => isset($update_data['image']) ? $update_data['image'] : ''));
 }
 add_action('wp_ajax_apigenie_update_connector', 'apigenie_plugin_update_connector');
-?>

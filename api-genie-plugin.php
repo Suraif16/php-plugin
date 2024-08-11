@@ -109,3 +109,11 @@ function apigenie_plugin_admin_styles() {
     wp_enqueue_style('apigenie_admin_css', plugin_dir_url(__FILE__) . 'css/admin-style.css');
 }
 add_action('admin_enqueue_scripts', 'apigenie_plugin_admin_styles');
+
+function apigenie_admin_enqueue_scripts($hook) {
+    if ('toplevel_page_apigenie_plugin_view_integrations_page' === $hook) {
+        wp_enqueue_style('apigenie-admin-styles', plugin_dir_url(__FILE__) . 'css/admin-styles.css');
+        wp_enqueue_script('apigenie-view-integrations-js', plugin_dir_url(__FILE__) . 'js/view-integrations.js', array('jquery'), null, true);
+    }
+}
+add_action('admin_enqueue_scripts', 'apigenie_admin_enqueue_scripts');

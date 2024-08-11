@@ -9,7 +9,6 @@ jQuery(document).ready(function ($) {
     var image = row.find("td:nth-child(3) img").attr("src");
     var description = row.find("td:nth-child(4)").text();
 
-    // Update the UI to show editable fields
     row
       .find("td:nth-child(2)")
       .html('<input type="text" value="' + name + '" style="width: 100%;" />');
@@ -32,7 +31,6 @@ jQuery(document).ready(function ($) {
         '<a href="#" class="save-connector" data-id="' + id + '">Save</a>'
       );
 
-    // Handle image file input change event
     $("#new-image-input").on("change", function () {
       var file = this.files[0];
       if (file) {
@@ -52,7 +50,7 @@ jQuery(document).ready(function ($) {
     var row = $(this).closest("tr");
     var id = $(this).data("id");
     var name = row.find("td:nth-child(2) input").val();
-    var image = row.find("td:nth-child(3) input[name='new_image']")[0].files[0]; // Handle file input separately
+    var image = row.find("td:nth-child(3) input[name='new_image']")[0].files[0];
     var description = row.find("td:nth-child(4) textarea").val();
 
     var formData = new FormData();
@@ -93,28 +91,27 @@ jQuery(document).ready(function ($) {
       },
     });
   });
-});
 
-// Delete connector
-$(document).on("click", ".delete-connector", function (e) {
-  e.preventDefault();
-  var connectorId = $(this).data("id");
+  // Delete connector
+  $(document).on("click", ".delete-connector", function (e) {
+    e.preventDefault();
+    var connectorId = $(this).data("id");
 
-  if (confirm("Are you sure you want to delete this connector?")) {
-    $.post(
-      apigenie_ajax_object.ajax_url,
-      {
-        action: "apigenie_delete_connector",
-        id: connectorId,
-      },
-      function (response) {
-        if (response.success) {
-          alert("Connector deleted successfully!");
-          location.reload();
-        } else {
-          alert("Error: " + response.data);
+    if (confirm("Are you sure you want to delete this connector?")) {
+      $.post(
+        apigenie_ajax_object.ajax_url,
+        {
+          action: "apigenie_delete_connector",
+          id: connectorId,
+        },
+        function (response) {
+          if (response.success) {
+            location.reload();
+          } else {
+            alert("An error occurred while deleting the connector.");
+          }
         }
-      }
-    );
-  }
+      );
+    }
+  });
 });

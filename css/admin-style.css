@@ -1,0 +1,169 @@
+/* admin-style.css */
+.wrap {
+  padding: 20px;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 5px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+input[type="file"] {
+  margin-bottom: 10px;
+}
+
+.edit-connector,
+.save-connector,
+.delete-connector {
+  display: inline-block;
+  padding: 5px 10px;
+  margin: 5px;
+  border: none;
+  border-radius: 4px;
+  background-color: #0073aa;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.edit-connector:hover,
+.save-connector:hover,
+.delete-connector:hover {
+  background-color: #005177;
+}
+
+.save-connector {
+  background-color: #4caf50;
+}
+
+.save-connector:hover {
+  background-color: #45a049;
+}
+
+.delete-connector {
+  background-color: #f44336;
+}
+
+.delete-connector:hover {
+  background-color: #e53935;
+}
+
+.connectors-table .column-id {
+  width: 80px;
+  text-align: center;
+}
+
+.connectors-table .column-name {
+  width: 100px;
+  text-align: center;
+}
+
+.connectors-table .column-image {
+  width: 200px;
+  text-align: center;
+}
+
+.connectors-table .column-description {
+  width: auto;
+}
+
+.connectors-table .column-actions {
+  width: 200px;
+  text-align: center;
+}
+/* INTEGRATIONS TABLE */
+
+.integrations-table .column-id {
+  width: 50px;
+  text-align: center;
+}
+
+.integrations-table .column-connector {
+  width: 100px;
+  text-align: center;
+}
+
+.integrations-table .description {
+  width: auto;
+}
+
+.integrations-table textarea {
+  width: 100%;
+  height: 100px;
+}
+
+.integrations-table .actions a {
+  margin-right: 5px;
+  padding: 5px 10px;
+  background-color: #0073aa;
+  color: white;
+  text-decoration: none;
+  border-radius: 3px;
+}
+
+.integrations-table .actions a:hover {
+  background-color: #005a87;
+}
+
+.integrations-table textarea {
+  width: 100%;
+  height: 60px;
+  resize: vertical;
+}
+
+.integrations-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.integrations-table th,
+.integrations-table td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.integrations-table th {
+  background-color: #f4f4f4;
+}
+
+.integrations-table .description textarea {
+  width: 100%;
+  height: 60px;
+  resize: vertical;
+}
+
+.integrations-table .actions a {
+  margin-right: 5px;
+  padding: 5px 10px;
+  background-color: #0073aa;
+  color: white;
+  text-decoration: none;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.integrations-table .actions a:hover {
+  background-color: #005a87;
+}
+
+.integrations-table .actions .save-integration {
+  background-color: #4caf50;
+}
+
+.integrations-table .actions .save-integration:hover {
+  background-color: #45a049;
+}
+
+.integrations-table .actions .delete-integration {
+  background-color: #d9534f;
+}
+
+.integrations-table .actions .delete-integration:hover {
+  background-color: #c9302c;
+}

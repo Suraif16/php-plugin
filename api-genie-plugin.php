@@ -111,3 +111,6 @@ function apigenie_plugin_create_tables() {
     dbDelta($sql2);
 }
 register_activation_hook(__FILE__, 'apigenie_plugin_create_tables');
+
+// Include the REST API file
+require_once plugin_dir_path(__FILE__) . 'includes/api/api-endpoints.php';

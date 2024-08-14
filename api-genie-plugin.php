@@ -66,12 +66,19 @@ function apigenie_plugin_main_page() {
     echo '<div class="wrap"><h1>Welcome to API Genie Plugin</h1></div>';
 }
 
-// Enqueue admin scripts
-function apigenie_plugin_admin_scripts() {
-    wp_enqueue_script('apigenie-admin-script', plugin_dir_url(__FILE__) . 'js/admin-script.js', array('jquery'), null, true);
-    wp_localize_script('apigenie-admin-script', 'apigenie_ajax_object', array('ajax_url' => admin_url('admin-ajax.php')));
+// Enqueue admin scripts and styles
+function apigenie_plugin_admin_scripts($hook) {
+    // Enqueue the admin script
+    wp_enqueue_script('apigenie-admin-script', plugin_dir_url(__FILE__) . 'js/admin-script.js', ['jquery'], null, true);
+
+    // Localize the script with the ajax URL
+    wp_localize_script('apigenie-admin-script', 'apigenie_ajax_object', ['ajax_url' => admin_url('admin-ajax.php')]);
+
+    // Enqueue the admin CSS
+    wp_enqueue_style('apigenie-admin-css', plugin_dir_url(__FILE__) . 'css/admin-style.css');
 }
 add_action('admin_enqueue_scripts', 'apigenie_plugin_admin_scripts');
+
 
 // Create necessary database tables
 function apigenie_plugin_create_tables() {
@@ -104,16 +111,3 @@ function apigenie_plugin_create_tables() {
     dbDelta($sql2);
 }
 register_activation_hook(__FILE__, 'apigenie_plugin_create_tables');
-
-function apigenie_plugin_admin_styles() {
-    wp_enqueue_style('apigenie_admin_css', plugin_dir_url(__FILE__) . 'css/admin-style.css');
-}
-add_action('admin_enqueue_scripts', 'apigenie_plugin_admin_styles');
-
-function apigenie_admin_enqueue_scripts($hook) {
-    if ('toplevel_page_apigenie_plugin_view_integrations_page' === $hook) {
-        wp_enqueue_style('apigenie-admin-styles', plugin_dir_url(__FILE__) . 'css/admin-styles.css');
-        wp_enqueue_script('apigenie-view-integrations-js', plugin_dir_url(__FILE__) . 'js/view-integrations.js', array('jquery'), null, true);
-    }
-}
-add_action('admin_enqueue_scripts', 'apigenie_admin_enqueue_scripts');

@@ -18,6 +18,7 @@ input[type="file"] {
 
 .edit-connector,
 .save-connector,
+.publish-connector,
 .delete-connector {
   display: inline-block;
   padding: 5px 10px;
@@ -32,6 +33,7 @@ input[type="file"] {
 
 .edit-connector:hover,
 .save-connector:hover,
+.publish-connector:hover,
 .delete-connector:hover {
   background-color: #005177;
 }
@@ -87,8 +89,13 @@ input[type="file"] {
   text-align: center;
 }
 
-.integrations-table .description {
+.integrations-table .column-description {
   width: auto;
+}
+
+.integrations-table .column-actions {
+  width: 200px;
+  text-align: center;
 }
 
 .integrations-table textarea {

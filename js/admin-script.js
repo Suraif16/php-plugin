@@ -96,7 +96,7 @@ jQuery(document).ready(function ($) {
   $(document).on("click", ".delete-connector", function (e) {
     e.preventDefault();
     var connectorId = $(this).data("id");
-
+    console.log("url: ", apigenie_ajax_object.ajax_url);
     if (confirm("Are you sure you want to delete this connector?")) {
       $.post(
         apigenie_ajax_object.ajax_url,
@@ -109,6 +109,113 @@ jQuery(document).ready(function ($) {
             location.reload();
           } else {
             alert("An error occurred while deleting the connector.");
+          }
+        }
+      );
+    }
+  });
+
+  // Edit Integration
+  $(".edit-integration").on("click", function (e) {
+    e.preventDefault();
+
+    var row = $(this).closest("tr");
+    var descriptionCell = row.find(".column-description");
+    var currentDescription = descriptionCell.text().trim();
+
+    descriptionCell.html("<textarea>" + currentDescription + "</textarea>");
+
+    $(this).hide();
+    row
+      .find(".actions a.delete-integration")
+      .before(
+        '<a href="#" class="save-integration" data-id="' +
+          row.data("id") +
+          '">Save</a>'
+      );
+  });
+
+  // Save Integration
+  $(document).on("click", ".save-integration", function (e) {
+    e.preventDefault();
+
+    var row = $(this).closest("tr");
+    var id = row.data("id");
+    var newDescription = row.find(".description textarea").val();
+
+    $.post(
+      apigenie_ajax_object.ajax_url,
+      {
+        action: "apigenie_update_integration",
+        id: id,
+        description: newDescription,
+      },
+      function (response) {
+        if (response.success) {
+          row.find(".description").text(newDescription);
+          row.find(".save-integration").remove();
+          row.find(".edit-integration").show();
+        } else {
+          alert("An error occurred while saving the integration.");
+        }
+      }
+    );
+  });
+
+  // Publish Integration
+  $(document).on("click", ".publish-integration", function (e) {
+    e.preventDefault();
+
+    var row = $(this).closest("tr");
+    var id = row.data("id");
+    console.log("publish integration started: " + id);
+
+    $.post(
+      apigenie_ajax_object.ajax_url,
+      {
+        action: "apigenie_publish_integration",
+        id: id,
+      },
+      function (response) {
+        if (response.success) {
+          row
+            .find(".description textarea")
+            .replaceWith(row.find(".description textarea").val());
+          row.find(".publish-integration").hide();
+          row
+            .find(".actions")
+            .prepend(
+              '<a href="#" class="edit-integration" data-id="' +
+                id +
+                '">Edit</a>'
+            );
+        } else {
+          alert("An error occurred while publishing the integration.");
+        }
+      }
+    );
+  });
+
+  // Delete Integration
+  $(document).on("click", ".delete-integration", function (e) {
+    e.preventDefault();
+
+    var row = $(this).closest("tr");
+    var integrationId = row.data("id");
+    console.log("Deleting integrating: ", integrationId);
+    console.log("url: ", apigenie_ajax_object.ajax_url);
+    if (confirm("Are you sure you want to delete this integration?")) {
+      $.post(
+        apigenie_ajax_object.ajax_url,
+        {
+          action: "apigenie_delete_integration",
+          id: integrationId,
+        },
+        function (response) {
+          if (response.success) {
+            row.remove();
+          } else {
+            alert("An error occurred while deleting the integration.");
           }
         }
       );

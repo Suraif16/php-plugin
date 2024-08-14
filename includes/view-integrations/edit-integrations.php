@@ -3,9 +3,7 @@ function apigenie_plugin_update_integration() {
     global $wpdb;
     $table_name = $wpdb->prefix . 'api_genie_integrations';
 
-    $id = sanitize_text_field($_POST['id']);
-    $connector1 = sanitize_text_field($_POST['connector1']);
-    $connector2 = sanitize_text_field($_POST['connector2']);
+    $id = intval($_POST['id']);
     $description = sanitize_textarea_field($_POST['description']);
 
     $update_data = array(

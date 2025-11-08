@@ -1,12 +1,15 @@
-/* admin-style.css */
 .wrap {
   padding: 20px;
 }
 
-input[type="text"],
-textarea {
+.page-heading {
+  margin-bottom: 20px;
+}
+
+/* Add Connector Form */
+#add-connector-input,
+#edit-connector-input {
   width: 100%;
-  padding: 5px;
   margin-bottom: 10px;
   border: 1px solid #ccc;
   border-radius: 4px;
@@ -16,161 +19,196 @@ input[type="file"] {
   margin-bottom: 10px;
 }
 
-.edit-connector,
-.save-connector,
-.publish-connector,
-.delete-connector {
-  display: inline-block;
-  padding: 5px 10px;
-  margin: 5px;
-  border: none;
-  border-radius: 4px;
-  background-color: #0073aa;
-  color: #fff;
-  text-decoration: none;
-  font-weight: bold;
+#add-connector-submit,
+#update_connector_submit {
+  position: absolute;
+  right: 50px;
+  margin-top: 20px;
 }
 
-.edit-connector:hover,
-.save-connector:hover,
-.publish-connector:hover,
-.delete-connector:hover {
-  background-color: #005177;
+#category_error {
+  color: red;
+  display: none;
 }
 
-.save-connector {
-  background-color: #4caf50;
+#image_preview {
+  display: block;
+  margin-bottom: 10px;
+  max-width: 150px;
 }
 
-.save-connector:hover {
-  background-color: #45a049;
-}
-
-.delete-connector {
-  background-color: #f44336;
-}
-
-.delete-connector:hover {
-  background-color: #e53935;
+/* Connector table */
+.connectors-table {
+  margin-top: 20px;
 }
 
 .connectors-table .column-id {
   width: 80px;
-  text-align: center;
 }
 
 .connectors-table .column-name {
-  width: 100px;
-  text-align: center;
+  width: 150px;
 }
 
 .connectors-table .column-image {
   width: 200px;
-  text-align: center;
 }
 
 .connectors-table .column-description {
   width: auto;
 }
 
+.connectors-table .column-category {
+  width: 120px;
+}
+
 .connectors-table .column-actions {
-  width: 200px;
-  text-align: center;
-}
-/* INTEGRATIONS TABLE */
-
-.integrations-table .column-id {
-  width: 50px;
-  text-align: center;
+  width: 120px;
 }
 
-.integrations-table .column-connector {
-  width: 100px;
-  text-align: center;
+.search-input {
+  padding: 6px;
+  font-size: 14px;
+  margin-right: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
 }
 
-.integrations-table .column-description {
-  width: auto;
+.category-select {
+  padding: 6px;
+  font-size: 14px;
+  margin-right: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
 }
 
-.integrations-table .column-actions {
-  width: 200px;
-  text-align: center;
-}
-
-.integrations-table textarea {
-  width: 100%;
-  height: 100px;
-}
-
-.integrations-table .actions a {
-  margin-right: 5px;
-  padding: 5px 10px;
-  background-color: #0073aa;
-  color: white;
-  text-decoration: none;
-  border-radius: 3px;
-}
-
-.integrations-table .actions a:hover {
-  background-color: #005a87;
-}
-
-.integrations-table textarea {
-  width: 100%;
-  height: 60px;
-  resize: vertical;
-}
-
-.integrations-table {
-  width: 100%;
-  border-collapse: collapse;
+/* Pagination container */
+.tablenav.bottom {
   margin-top: 20px;
 }
 
-.integrations-table th,
-.integrations-table td {
-  padding: 10px;
+/* Pagination links container */
+.tablenav-pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Pagination info */
+.pagination-info,
+.paging-info {
+  font-size: 16px;
+  color: #333;
+  margin: 0 10px;
+}
+
+/* Pagination links */
+.pagination-links {
+  display: flex;
+  align-items: center;
+}
+
+/* Pagination arrows and current page buttons */
+.pagination-links a,
+.pagination-links .current-page {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  font-size: 16px;
+  color: #0073aa; /* WordPress link color */
+  text-decoration: none;
+  border: 1px solid #ddd; /* Border color */
+  border-radius: 3px;
+  margin: 0 2px;
+}
+
+/* Hover effect for links */
+.pagination-links a:hover,
+.pagination-links a:focus {
+  background-color: #f1f1f1;
+  color: #005177; /* WordPress link color on hover */
+  border-color: #bbb; /* Border color on hover */
+}
+
+/* Current page button styling */
+.pagination-links .current-page {
+  background-color: #0073aa; /* Current page background color */
+  color: #fff; /* Text color for current page */
+  border-color: #0073aa; /* Border color for current page */
+}
+
+/* Disabled state */
+.disabled {
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  font-size: 16px;
+  color: #999;
   border: 1px solid #ddd;
+  border-radius: 3px;
+  margin: 0 2px;
+  cursor: not-allowed;
+  background-color: #f9f9f9;
+}
+
+/* View Integrations */
+#view_integration_text {
+  width: 100%;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* INTEGRATIONS TABLE */
+
+.integrations-table .column-connector {
+  width: 100px;
+}
+
+.integrations-table .column-description {
+  width: 600px;
+}
+
+.integrations-table .column-actions {
+  width: 120px;
+}
+
+.description-textarea {
+  width: 100%;
+}
+
+/*MAIN PAGE CSS*/
+
+.card-container {
+  display: flex;
+  justify-content: space-between;
+}
+.card {
+  background: #fff;
+  border: 1px solid #ccd0d4;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.13);
+  padding: 15px;
+  width: 30%;
   text-align: center;
 }
-
-.integrations-table th {
-  background-color: #f4f4f4;
+.card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.card p {
+  font-size: 24px;
+  margin: 0;
 }
 
-.integrations-table .description textarea {
-  width: 100%;
-  height: 60px;
-  resize: vertical;
+/* Style for search input and filters */
+.integration-filters {
+  margin-bottom: 20px;
 }
 
-.integrations-table .actions a {
-  margin-right: 5px;
-  padding: 5px 10px;
-  background-color: #0073aa;
-  color: white;
-  text-decoration: none;
-  border-radius: 3px;
-  display: inline-block;
-}
-
-.integrations-table .actions a:hover {
-  background-color: #005a87;
-}
-
-.integrations-table .actions .save-integration {
-  background-color: #4caf50;
-}
-
-.integrations-table .actions .save-integration:hover {
-  background-color: #45a049;
-}
-
-.integrations-table .actions .delete-integration {
-  background-color: #d9534f;
-}
-
-.integrations-table .actions .delete-integration:hover {
-  background-color: #c9302c;
+.integration-actions .button {
+  margin: 0 5px;
 }

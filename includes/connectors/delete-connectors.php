@@ -1,16 +1,12 @@
 <?php
 function apigenie_plugin_delete_connector() {
     global $wpdb;
-    $table_name = $wpdb->prefix . 'api_genie_connectors';
+    $connectors_table = $wpdb->prefix . 'api_genie_connectors';
 
     $id = sanitize_text_field($_POST['id']);
 
     // Delete connector
-    $wpdb->delete($table_name, array('id' => $id));
-
-    // Also delete related integrations
-    // $wpdb->delete($table_name, array('connector1_id' => $id));
-    // $wpdb->delete($table_name, array('connector2_id' => $id));
+    $wpdb->delete($connectors_table, array('id' => $id));
 
     wp_send_json_success(array('message' => 'Connector deleted successfully!'));
 }

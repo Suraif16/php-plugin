@@ -1,22 +1,28 @@
 <?php
+// Function to retrieve the API key from the database
+function get_gemini_api_key() {
+    return get_option('gemini_api_key');
+}
 
 function call_gemini_api_for_integration($new_connector_name, $new_connector_description, $other_connector_name, $other_connector_description) {
-    $apiKey = "AIzaSyBu5xKQPhQD0-RqYyeAK4tgJMeYn74LecM";
+
+    $apiKey = get_gemini_api_key();
+    
+    // Define the API URL with the key
     $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key={$apiKey}";
 
     $postData = json_encode([
         "contents" => [
             [
                 "parts" => [
-                    // ["text" => "Create an integration description between '{$new_connector_name}' (description: '{$new_connector_description}') and '{$other_connector_name}' (description: '{$other_connector_description}')."]
-                    ["text" => "Create a paragraph about cat "]
-                ]
+                    ["text" => "Create a detailed integration description between '{$new_connector_name}' (description: '{$new_connector_description}') and '{$other_connector_name}' (description: '{$other_connector_description}') using API Genie. The description should be approximately 200 words, including the benefits and features of integrating these two different connectors, how they complement each other, the supported actions (e.g., Create, Update, Delete for Orders, Products, Inventory), and the ease of setup. Highlight any unique advantages and how API Genie facilitates seamless interaction between these systems. Ensure the description is clear, informative, and well-rounded. Give me the content without any text-formatting so that output from you won't have any asterisk mark used to bold the text"]
+                    ]
             ]
         ],
         "generationConfig" => [
-            "temperature" => 0.9, //Controls the randomness of the output. Lower Value makes the output more focused and deterministic, Higher values means more creative and take more risks which might result in unexpected or varied responses.
-            "topK" => 1, //When 1 (Lowest value) AI chooses the highest probability word for each step resulting in more predictable straightforward output. If set to 50, AI will choose the highest probability word for each step
-            "topP" => 1, //Value close to 1 allow for more creative outputs
+            "temperature" => 0.9,
+            "topK" => 1,
+            "topP" => 1,
             "maxOutputTokens" => 2000,
             "stopSequences" => []
         ],
@@ -60,16 +66,19 @@ function call_gemini_api_for_integration($new_connector_name, $new_connector_des
         return "No generated text found.";
     }
 }
+
 function call_gemini_api_for_self_integration($new_connector_name, $new_connector_description) {
-    $apiKey = "AIzaSyBu5xKQPhQD0-RqYyeAK4tgJMeYn74LecM";
+    $apiKey = get_gemini_api_key();
+
+    // Define the API URL with the key
     $url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key={$apiKey}";
 
     $postData = json_encode([
         "contents" => [
             [
                 "parts" => [
-                    ["text" => "Create a description for Dog."]
-                ]
+                    ["text" => "Create a detailed integration description for connecting two instances of the same connector, specifically '{$new_connector_name}' (description: '{$new_connector_description}'). The description should be approximately 200 words, outlining the benefits, features, and functionalities of integrating these two instances using API Genie. Include specific use cases, supported actions, and the ease of setup. Highlight how this integration enhances functionality and streamlines operations, and ensure the description is comprehensive and clear. Give me the content without any text-formatting so that output from you won't have any asterisk mark used to bold the text"]
+                    ]
             ]
         ],
         "generationConfig" => [
